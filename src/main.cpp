@@ -12,7 +12,7 @@ int main() {
     string img_path = "test";
 
     if (!fs::exists(img_path) || !fs::is_directory(img_path)) {
-        std::cerr << "Invalid directory path.\n";
+        cerr << "Invalid directory path.\n";
         return 1;
     }    
     for (const auto& entry : fs::directory_iterator(img_path)) {
@@ -40,7 +40,8 @@ int main() {
                         cout << "RGB at (" << x << "," << y << "): "
                                 << (int)r << ", " << (int)g << ", " << (int)b << "\n";  
                     }
-          
+                    // todo calculate k mean
+                    // separate files
                 }
             }
             stbi_image_free(data);
