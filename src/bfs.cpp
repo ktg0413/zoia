@@ -4,28 +4,31 @@
 
 using namespace std;
 
+// I decided to use bfs instead of k-mean
+// because there will be only 4 dots in image separately
+// Maybe k-mean would be faster than this(need benchmark test)
 namespace bfs {
     namespace {
         template <typename GetNeighbors, typename Process>
 
-        void bfs(std::size_t start,
-                 std::vector<bool>& visited,
+        void bfs(size_t start,
+                 vector<bool>& visited,
                  GetNeighbors getNeighbors,
                  Process process) {
 
-            std::queue<std::size_t> q;
+            queue<size_t> q;
             q.push(start);
             visited[start] = true;
             
             while (!q.empty()) {
-                std::size_t current = q.front();
+                size_t current = q.front();
                 q.pop();
 
                 // coordinates sum updates
                 process(current);
 
                 // Search neighbors
-                getNeighbors(current, [&](std::size_t next) {
+                getNeighbors(current, [&](size_t next) {
                     if (visited[next]) return;
 
                     visited[next] = true;
@@ -37,7 +40,7 @@ namespace bfs {
 
     // BFS to find pixels
     vector<Component> pixel(
-        const std::vector<RGB>& pixels,
+        const vector<RGB>& pixels,
         int width,
         int height,
         int radius,
@@ -84,7 +87,6 @@ namespace bfs {
 
                                 int next = ny * width + nx;// fold int values to put it in visited array
                                 
-                                int idx = next * 3; // unfold value to use
                                 // Check only black pixels
                                 if (pixels[next].isBlack(threshold)) {
                                     push(next);

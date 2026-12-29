@@ -45,8 +45,10 @@ int main() {
             }
             stbi_image_free(data); // free image from memory
 
+            // Here will be every logic
             auto components = bfs::pixel(image, width, height);
             auto centers = bfs::distance(components);
+
 
             // Check results
             for (const auto& center : centers) {

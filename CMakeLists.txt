@@ -14,3 +14,15 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 	"${CMAKE_CURRENT_SOURCE_DIR}/include"
 	"${CMAKE_CURRENT_SOURCE_DIR}/external"
 )
+
+include(FetchContent)
+FetchContent_Declare(
+	eigen
+	URL URL https://gitlab.com/libeigen/eigen/-/archive/master/eigen-master.tar.gz
+)
+
+FetchContent_MakeAvailable(eigen)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+	Eigen3::Eigen
+)
