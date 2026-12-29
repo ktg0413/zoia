@@ -37,11 +37,14 @@ int main() {
         if (data != nullptr) {
             cout << "Found: " << entry.path().filename() << "\n";
 
+            // Copy every RGB in image
             vector<RGB> image;
             image.reserve(width * height);
             for (int i = 0; i < width * height * 3; i += 3) {
                 image.emplace_back(data[i], data[i + 1], data[i + 2]);
             }
+            stbi_image_free(data); // free image from memory
+
             auto components = bfs::pixel(image, width, height);
             auto centers = bfs::distance(components);
 
@@ -51,8 +54,6 @@ int main() {
                     << "), Pixels: " << center.pixels << "\n";
             }
 
-            stbi_image_free(data);
-            
         } else { // Image not found
             cout << "Skipped (not a supported image): " << entry.path().filename() << "\n";
         } // File reading end
